@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sorveteria D'Persona</title>
+    <meta name="description" content="A melhor sorveteria da cidade!" />
+    <meta name="author" content="Sorveteria D'Persona" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <header id="header">
+        <div class="container">
+            <div class="logo">🍦 Sorveteria D'Persona</div>
+            <nav class="desktop-nav">
+                <a href="#about" onclick="scrollToSection('about')">Sobre</a>
+                <a href="#products" onclick="scrollToSection('products')">Cardápio</a>
+                <a href="#quiz" onclick="scrollToSection('quiz')">Quiz</a>
+                <a href="#instagram" onclick="scrollToSection('instagram')">Instagram</a>
+                <a href="#faq" onclick="scrollToSection('faq')">FAQ</a>
+                <a href="#contact" onclick="scrollToSection('contact')">Contato</a>
+            </nav>
+            <button class="btn btn-primary" onclick="openWhatsApp()">Peça Agora</button>
+            <button id="mobile-menu-button" class="mobile-menu-button" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav id="mobile-nav" class="mobile-nav hidden">
+            <a href="#about" onclick="scrollToSection('about')">Sobre</a>
+            <a href="#products" onclick="scrollToSection('products')">Cardápio</a>
+            <a href="#quiz" onclick="scrollToSection('quiz')">Quiz</a>
+            <a href="#instagram" onclick="scrollToSection('instagram')">Instagram</a>
+            <a href="#faq" onclick="scrollToSection('faq')">FAQ</a>
+            <a href="#contact" onclick="scrollToSection('contact')">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Seção Hero -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <h1>O Sabor que Conecta Pessoas</h1>
+                <p>Descubra a felicidade em cada colherada com nossos sorvetes artesanais, feitos com ingredientes frescos e muito amor.</p>
+                <button class="btn btn-primary btn-large" onclick="scrollToSection('products')">Ver Cardápio</button>
+            </div>
+        </section>
+
+        <!-- Seção Sobre -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2>Nossa História 🍨</h2>
+                <p>Desde 2019, a Sorveteria D'Persona se dedica a criar momentos doces e inesquecíveis. Somos uma sorveteria familiar que valoriza a qualidade, o sabor autêntico e um atendimento que faz você se sentir em casa. Venha fazer parte da nossa história!</p>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos (Cardápio) -->
+        <section id="products" class="products">
+            <div class="container">
+                <h2>Nosso Cardápio</h2>
+                <div class="search-container">
+                    <input type="search" id="search-bar" placeholder="🔎 Pesquisar por nome ou sabor...">
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-category="Todos">Todos</button>
+                    <button class="filter-btn" data-category="Promoções">Promoções</button>
+                    <button class="filter-btn" data-category="Favoritos"><i data-lucide="heart"></i> Favoritos</button>
+                    <button class="filter-btn" data-category="Premium">Premium</button>
+                    <button class="filter-btn" data-category="Frutas">Frutas</button>
+                    <button class="filter-btn" data-category="Tradicionais">Tradicionais</button>
+                </div>
+                <div id="products-grid" class="products-grid">
+                    <!-- Os cards de produtos serão inseridos aqui pelo script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção do Quiz -->
+        <section id="quiz" class="quiz">
+            <div class="container">
+                <h2>Qual sorvete combina com você?</h2>
+                <p>Responda 3 perguntas rápidas e descubra sua alma gêmea gelada!</p>
+                <div class="quiz-container">
+                    <div id="quiz-content">
+                        <div class="quiz-header">
+                            <span>Pergunta <span id="current-question">1</span> de 3</span>
+                            <span id="progress-percent">33%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill" style="width: 33%;"></div>
+                        </div>
+                        <h3 id="question-text">Qual é o seu sabor preferido?</h3>
+                        <div id="quiz-options" class="quiz-options">
+                            <!-- As opções do quiz serão inseridas aqui pelo script.js -->
+                        </div>
+                    </div>
+                    <div id="quiz-result" class="hidden quiz-result">
+                        <h3>Sua recomendação é...</h3>
+                        <div id="result-emoji" class="result-emoji">🍫</div>
+                        <h4 id="result-title">Chocolate Belga Premium</h4>
+                        <p id="result-description">Perfeito para quem ama sabores intensos e cremosos!</p>
+                        <button class="btn" onclick="resetQuiz()">Refazer Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de FAQ -->
+        <section id="faq" class="faq">
+            <div class="container">
+                <h2>Perguntas Frequentes</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Vocês fazem entrega?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Sim! Entregamos em toda a cidade. Peça pelo nosso WhatsApp e receba seu sorvete favorito no conforto da sua casa.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Quais são as formas de pagamento?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Aceitamos Pix, cartões de débito e crédito das principais bandeiras.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Possuem opções veganas ou sem lactose?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Sim! Temos uma linha especial de sorvetes à base de água e leites vegetais. Procure pela categoria "Frutas" ou consulte nossos atendentes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Instagram -->
+        <section id="instagram" class="instagram-feed">
+            <div class="container">
+                <h2>Siga-nos no Instagram</h2>
+                <p>Fique por dentro das novidades e veja os bastidores da nossa produção! <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">@sorveteriadpersona</a></p>
+                <div class="instagram-grid">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="instagram-photo">
+                        <img src="assets/imagens/produtos/pote.jpg" alt="Foto do Instagram 1">
+                        <div class="photo-overlay"><span>📷</span></div>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="instagram-photo">
+                        <img src="assets/imagens/produtos/pote.jpg" alt="Foto do Instagram 2">
+                        <div class="photo-overlay"><span>📷</span></div>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="instagram-photo">
+                        <img src="assets/imagens/produtos/pote.jpg" alt="Foto do Instagram 3">
+                        <div class="photo-overlay"><span>📷</span></div>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="instagram-photo">
+                        <img src="assets/imagens/produtos/pote.jpg" alt="Foto do Instagram 4">
+                        <div class="photo-overlay"><span>📷</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Contato -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Fale Conosco</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Nossas Informações</h3>
+                        <p>
+                            <strong>📍 Endereço:</strong><br>
+                            Avenida Principal, 456 - Centro<br>
+                            Pimenta Bueno, RO
+                        </p>
+                        <p>
+                            <strong>📞 Telefone:</strong><br>
+                            <a href="tel:+5569992825210">(69) 99282-5210</a>
+                        </p>
+                    </div>
+                    <div class="contact-message">
+                        <h3>Mande uma mensagem direta!</h3>
+                        <textarea id="whatsapp-message" placeholder="Digite sua dúvida ou sugestão aqui..." rows="5"></textarea>
+                        <button class="btn btn-primary" onclick="sendContactMessageToWhatsApp()">Enviar via WhatsApp</button>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <!-- Iframe do Google Maps -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.633998391216!2d-61.19584692582969!3d-11.67166669178508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93c7d4688147c2c7%3A0x45b0c82f5b6b6d5!2sPra%C3%A7a%20dos%20Pioneiros!5e0!3m2!1spt-BR!2sbr!4v1716312948681!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Sorveteria D'Persona</h4>
+                    <p>O sabor que conecta pessoas. Feito com amor desde 2019.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#about" onclick="scrollToSection('about')">Sobre</a></li>
+                        <li><a href="#products" onclick="scrollToSection('products')">Cardápio</a></li>
+                        <li><a href="#contact" onclick="scrollToSection('contact')">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Horário</h4>
+                    <p>Terça a Domingo<br>14:00 - 22:00</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Siga-nos</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" onclick="openWhatsApp()" aria-label="WhatsApp"><i data-lucide="phone"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sorveteria D'Persona. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Elementos Flutuantes -->
+    <div id="cart-container">
+        <div id="shipping-banner" class="shipping-banner hidden">
+            <!-- Conteúdo do banner de frete inserido via JS -->
+        </div>
+        <div id="cart-summary" class="cart-summary hidden">
+            <!-- Resumo do carrinho inserido via JS -->
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden">
+        <!-- Mensagem do toast inserida via JS -->
+    </div>
+
+    <!-- Modal de Confirmação de Pedido -->
+    <div id="confirmation-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Confirme seu Pedido</h3>
+            <p>Revise os itens abaixo antes de prosseguir para o WhatsApp.</p>
+            <div id="modal-summary-content">
+                <!-- O resumo do pedido será injetado aqui -->
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-order-btn" class="btn">Cancelar</button>
+                <button id="confirm-order-btn" class="btn btn-primary">Confirmar e Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Produto -->
+    <div id="product-details-modal" class="modal-overlay hidden">
+        <div class="modal-content product-modal-content">
+            <button class="close-modal-btn" onclick="closeProductDetailsModal()">&times;</button>
+            <div id="product-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
